@@ -1,0 +1,86 @@
+/* 英文字体 Mali，SIL OFL 授权，见 fonts/Mali-OFL.txt */
+@font-face{font-family:Mali;font-weight:500;font-display:swap;src:url(fonts/Mali-500.woff2) format('woff2')}
+@font-face{font-family:Mali;font-weight:700;font-display:swap;src:url(fonts/Mali-700.woff2) format('woff2')}
+/* 中文版里数字、字母和 + / × · 用 Mali，汉字还是圆体；略放大才跟汉字一般高 */
+@font-face{font-family:MaliNum;font-weight:100 900;font-display:swap;src:url(fonts/Mali-500.woff2) format('woff2');size-adjust:112%;unicode-range:U+2B,U+2F-39,U+41-5A,U+61-7A,U+B7,U+D7}
+:root{--ink:#2a2723;--paper:#f3eee0;--cream:#fdfaf1;--wood:#e4d3b6;--wood2:#cdb48f;--sage:#a8b39a;--red:#b9695a;--egg:#ecc977}
+.en,[data-lang=en] .zh{display:none}[data-lang=en] .en{display:inline}
+[data-lang=en] body,[data-lang=en] svg text{font-family:Mali,"Chalkboard SE","Comic Sans MS",sans-serif}[data-lang=en] body{font-weight:500}[data-lang=en] :is(h1,h2,h3,b,.go){font-weight:700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 18px/1.5 MaliNum,YouYuan,"Yuanti SC","Hiragino Maru Gothic ProN","PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:14px}
+#app{height:100dvh;margin:auto;display:flex;flex-direction:column;max-width:calc((100dvh - 44px)*1.28);background:var(--wood)}
+header{flex:none;position:relative;z-index:3;height:44px;padding:0 14px;display:flex;align-items:center;gap:20px;background:var(--paper)}
+header svg{width:38px;height:26px;vertical-align:middle}#fish{white-space:nowrap}
+#count{flex:1;white-space:nowrap}#mute svg,#note svg{width:30px;height:30px;display:block}
+#shop{flex:none;position:relative;overflow:hidden;container-type:inline-size;border-bottom:3px solid var(--ink)}
+#shop>.room{display:block;width:100%}
+.who{position:absolute;transform:translateX(-50%);transition:transform .7s cubic-bezier(.3,1.3,.6,1)}
+.who svg{display:block;width:100%;overflow:visible}
+.who.away{transform:translate(-50%,130%)}
+.who .in{transform-origin:50% 95%;animation:breathe 3.6s ease-in-out infinite}
+.who.hop .in{animation:hop .5s ease-out}
+@keyframes breathe{50%{transform:scaleY(1.012)}}
+@keyframes hop{30%{transform:translateY(-7%) scaleY(1.03)}70%{transform:scaleY(.97)}}
+.order{position:absolute;transform:translate(-50%,-100%);animation:pop .35s ease-out}
+.order svg{display:block;width:100%;overflow:visible}
+.order.on{filter:drop-shadow(0 0 0 var(--red))}
+.order:not(:disabled):hover{transform:translate(-50%,-104%)}
+.order:disabled{cursor:default}
+#pause{display:none;height:32px;padding:0 14px 0 8px;border:2.500px solid var(--ink);border-radius:12px;background:var(--egg);font-size:16px;line-height:1;align-items:center;gap:4px}[data-night='1'] #pause{display:flex}header #pause svg{width:20px;height:20px}
+.menu{display:grid;gap:9px;justify-content:center;margin:4px 0 12px}.menu .go{min-width:230px}.leave{color:#8d4035}#book .card>svg{height:min(150px,20dvh)}.again{margin:0 0 10px}.again p{margin:4px auto 10px!important;max-width:24em}.title .again .quit{margin:0}.title .again .go{margin:0 5px;min-width:130px;font-size:18px;padding:6px 18px}.again .yes{color:#8d4035}
+.quit{margin-top:12px;font-size:16px;text-decoration:underline;text-underline-offset:4px;color:#6d5a48}
+#lang{min-width:44px;height:30px;border:2.500px solid var(--ink);border-radius:12px;font-size:15px;line-height:1;background:var(--cream)}
+.line{position:absolute;transform:translate(-50%,-100%);width:max-content;max-width:32cqw;text-wrap:balance;padding:.5cqw 1.200cqw;background:var(--cream);border:2.500px solid var(--ink);border-radius:14px;font-size:clamp(12px,1.900cqw,20px);line-height:1.35;animation:pop .35s ease-out;z-index:2}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-85%) scale(.7)}}
+#bench{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:10px 16px max(12px,env(safe-area-inset-bottom));gap:8px;text-align:center}
+#bench h2{margin:0;font-size:clamp(18px,2.600dvh,25px);line-height:1.3}
+.steps{display:flex;gap:8px;font-size:15px}.steps i{font-style:normal;padding:1px 12px;border-radius:20px;border:2px solid var(--wood2)}
+.steps i.now{background:var(--cream);border-color:var(--ink)}.steps i.ok{background:var(--sage);border-color:var(--ink)}
+.stage{overflow:visible;flex:1;min-height:0;width:100%;max-width:760px;touch-action:none}
+.go{flex:none;min-width:190px;padding:9px 30px;border:3px solid var(--ink);border-radius:18px;background:var(--cream);font-size:21px}
+.go:hover{background:#fff}.go:active{transform:translateY(2px)}.go.main{background:var(--egg)}
+.tray{flex:1;min-height:0;width:100%;max-width:720px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,180px));align-content:center;gap:6px}
+.tray button{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;border-radius:16px;border:3px solid transparent}
+.tray button:hover{background:#eadcc4}.tray span{line-height:1.2}.tray svg{flex:0 1 92px;min-height:0;width:100%}
+.tray .ok{border-color:var(--ink);background:var(--sage)!important}.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
+.row{flex:none;display:flex;gap:12px;justify-content:center}.row .go{touch-action:none}.go:disabled{opacity:.4;cursor:default}.row .fin{min-width:130px}
+.hint{margin:0;color:#6d5a48;font-size:max(14px,.86em);line-height:1.35}
+.nod svg{width:30px;height:20px;vertical-align:-4px}
+.idle{margin:auto;font-size:clamp(18px,2.600dvh,24px)}
+.stars{font-size:0}.stars svg{width:46px;height:34px}.stars .no{opacity:.22;filter:grayscale(1)}
+.done{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:4%}.done>svg{height:100%;max-height:230px;max-width:48%}
+.done p{margin:4px 0}
+#cover{position:fixed;inset:0;background:#f3eee0ee;display:grid;place-items:center;overflow:auto;padding:54px 16px 20px}
+#cover:empty,#book:empty{display:none}
+#book{position:fixed;inset:0;top:44px;background:#f3eee0;display:grid;place-items:center;overflow:auto;padding:12px 16px;z-index:2}
+#book table{margin:0 auto 14px;border-collapse:collapse;width:100%}#book th{font-weight:inherit;font-size:15px;line-height:1.25;padding:4px}#book th svg{display:block;height:58px;max-width:100%;margin:auto}#book td{border:2px solid var(--wood2);font-size:17px;width:25%;color:#a3937c}#book td:empty{border:0}#book td.has{background:var(--sage);color:var(--ink)}#book h2{margin:4px 0}
+.shopping{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 16px}.shopping button{border:2.500px solid var(--wood2);border-radius:16px;padding:6px;background:var(--cream);font-size:15px;line-height:1.3}.shopping button>svg{height:64px;max-width:100%;display:block;margin:auto}.shopping b{display:block;font-weight:inherit}.shopping .tag{font-size:14px;color:#6d5a48}.tag svg,h3 svg{width:26px;height:18px;vertical-align:-3px}.shopping .on{border-color:var(--ink);background:#dfe5d6}.shopping .far{opacity:.5}
+.card.night>svg{height:min(130px,18dvh)}.night h2{margin:0}.night p{margin:2px 0 6px}
+.card h3{margin:6px 0}.over{margin:0!important}.big{font-size:1.7em;margin:0}.week{margin:-6px 0 10px!important}
+#cover.title{background:#f3eee0d9;overflow:hidden}.title .card{position:relative}.title .card>svg{height:min(270px,36dvh)}.title .go{margin:14px 0 18px}
+.print{position:absolute;width:clamp(34px,4.500vw,54px);fill:var(--sage);animation:step .4s both}@keyframes step{from{opacity:0;scale:.6}}
+.card{width:min(620px,100%);text-align:center}
+.card h1{font-size:clamp(34px,8vw,52px);margin:0 0 4px;letter-spacing:.08em}.card p{margin:6px 0 14px}
+.card>svg{height:min(230px,30dvh);max-width:100%}
+.bill{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;margin:8px 0 14px}.bill svg.d{height:64px;max-width:100%}.bill .stars svg{width:26px;height:20px}
+.dex{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px;font-size:13px;line-height:1.25;margin:4px 0 18px}.dex svg{height:52px;max-width:100%}.dex .un{opacity:.25;filter:brightness(0)}
+.credit{font-size:13px;font-weight:400;opacity:.75}.credit a{color:inherit}
+@media(max-width:560px){[data-night='1'] :is(#lang,#mute){display:none}header{gap:9px;padding:0 8px}header #fish svg{width:28px}#fish{font-size:14px}#count{font-size:13px}.row .go{min-width:140px;padding-inline:14px}.row .fin{min-width:110px}body{font-size:16px}#bench{padding-inline:10px}.tray button{font-size:14px}.line{max-width:42cqw;font-size:12.500px;padding:3px 8px}}
+@media(max-height:480px){.menu{grid-template-columns:auto auto}.menu .go{min-width:180px}header{height:34px}#book{top:34px}#app{max-width:none}#shop{align-self:center;width:calc((100dvh - 34px)*1.05)}#bench{gap:3px;padding-block:4px}.steps{display:none}.go{padding:3px 24px}}
+@media(prefers-reduced-motion:reduce){.who .in,.order,.print,.line{animation:none!important}.who{transition:none}}
+/* 窄手机：暂停按钮不折行，晚数和单数收紧 */
+#pause,#count,#fish{white-space:nowrap;flex-shrink:0}
+@media(max-width:380px){header{gap:6px}#count{font-size:12px}[data-lang=zh] #count{word-spacing:-2px}#fish{font-size:13px}#pause{padding-inline:9px}}
+/* 结局的大画面 */
+#cover .card svg.finale{display:block;width:min(100%,800px,78vh);height:auto;margin:0 auto 10px;border:3px solid var(--ink);border-radius:18px;background:var(--cream)}
+@media(max-width:560px){#cover .card svg.finale{width:calc(100% + 20px);margin-inline:-10px;max-width:none}}
+.sub{text-wrap:balance;margin:8px 0 4px!important;font-size:.85em;opacity:.8}.shopping+.sub{margin-top:12px!important}
+/* 小豆泥报新菜：话旁边带一张菜的图 */
+.line>svg{display:block;width:clamp(74px,9cqw,120px);margin:0 auto -2px}
+/* 商店长，“下一晚”一直贴在底边 */
+.foot{position:sticky;bottom:-20px;z-index:1;padding:8px 0 14px;background:#f1ebda;border-top:2.500px solid var(--wood2)}
+/* 打烊时的氛围分 */
+.cosy{text-wrap:balance}.cosy svg{width:26px;height:18px;vertical-align:-3px}.cosy small{font-size:.85em;opacity:.85}
